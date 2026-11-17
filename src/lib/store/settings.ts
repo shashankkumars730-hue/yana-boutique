@@ -10,5 +10,7 @@ export const storeSettings = {
   shipping: { flatRate: 99, freeAbove: 1999 },
   upi: { qrImageUrl: null as string | null, upiId: null as string | null },
   // Official contact details are added in Part 2 (footer only).
-  contact: null as null | { phone?: string | undefined; email?: string | undefined; address?: string | undefined },
+  contact: { headOffice: "Ward No. 18, Bazariya Mohalla, Prosesan Road, Ashoknagar, Madhya Pradesh, India - 473331", branchOffice: "D/o Ashok Nagariya, Mandi Road, Bhonti, Pichhore, Madhya Pradesh.", phone: "9074695612", alternatePhone: "9238343066", email: "bhartigupta620@gmail.com" },
+  description: "Clothing & jewellery, chosen with love for every celebration.",
+  social: {} as Record<string,string>,
 };

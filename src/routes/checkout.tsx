@@ -1,10 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { QrCode } from "lucide-react";
 import { useStore } from "@/lib/store/cart";
 import { estimateTotals, formatPrice } from "@/lib/pricing";
 import { storeSettings } from "@/lib/store/settings";
+import { useServerFn } from "@tanstack/react-start";
 import { placeOrder } from "@/lib/services";
 import { PageHeader } from "@/components/shop/Section";
 import { CouponBox } from "@/components/shop/CouponBox";
@@ -44,7 +45,10 @@ const fields: { k: keyof Form; label: string; type?: string | undefined; full?: 
 ];
 
 function Checkout() {
-  const { lines } = useStore();
+  const { lines,clear } = useStore();
+  const navigate=useNavigate();const orderFn=useServerFn(placeOrder);
+  const [busy,setBusy]=useState(false);
+  const [request,setRequest]=useState<{key:string;token:string}|null>(null);
   const [form, setForm] = useState<Partial<Form>>({});
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(null);
@@ -62,12 +66,13 @@ function Checkout() {
         if (!r.success) { setErrors(Object.fromEntries(r.error.issues.map((i) => [i.path[0], i.message]))); return; }
         setErrors({});
         // Order number and payable amount are created on the server — never in the browser.
-        setResult((await placeOrder({ customer: r.data, lines, coupon: coupon?.code })).message);
+        if(busy)return;setBusy(true);const req=request??{key:crypto.randomUUID(),token:crypto.randomUUID()+crypto.randomUUID()};setRequest(req);
+        try{const response=await orderFn({data:{customer:r.data,lines,key:req.key,token:req.token,coupon:coupon?.code}});const saved=response as {orderNo:string;total:number};localStorage.setItem(`yana.order.${saved.orderNo}`,req.token);clear();await navigate({to:'/order/$orderNo',params:{orderNo:saved.orderNo}});}catch(error){setResult(error instanceof Error?error.message:'Ordering is temporarily unavailable.');}finally{setBusy(false);}
       }}>
         <div className="space-y-10">
           <section>
             <div className="flex items-baseline justify-between"><h2 className="text-2xl">Delivery details</h2><Link to="/login" className="text-xs underline">Have an account? Sign in</Link></div>
-            <p className="mt-1 text-sm text-muted-foreground">Checking out as a guest — we'll send tracking details to your email and mobile.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Keep your private order access code to view payment and delivery updates. Email and SMS notifications are not configured yet.</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {fields.map((f) => (
                 <label key={f.k} className={f.full ? "sm:col-span-2" : ""}>
@@ -108,8 +113,8 @@ function Checkout() {
           </ul>
           <CouponBox applied={coupon} onApply={setCoupon} />
           <TotalsRows t={t} />
-          <Button type="submit" variant="luxe" size="lg" className="w-full rounded-none">Place Order</Button>
-          {result && <Notice>{result} Your bag is saved — please check back shortly.</Notice>}
+          <Button disabled={busy} type="submit" variant="luxe" size="lg" className="w-full rounded-none">{busy?"Placing order…":"Place Order"}</Button>
+          {result && <Notice>{result} Your bag is saved.</Notice>}
         </aside>
       </form>
     </>

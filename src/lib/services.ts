@@ -1,14 +1,11 @@
-// Customer-facing actions that require the backend (Part 2).
-// They return an honest "not yet available" result instead of pretending to succeed.
-export type ServiceResult = { ok: true; message: string } | { ok: false; message: string };
-
-const pending = (what: string): ServiceResult => ({ ok: false, message: `${what} will be available very soon.` });
-
-export const subscribeNewsletter = async (_email: string) => pending("Newsletter sign-up");
-export const signIn = async (_e: string, _p: string) => pending("Customer sign-in");
-export const signUp = async (_e: string, _p: string, _name: string) => pending("Account registration");
-export const requestPasswordReset = async (_e: string) => pending("Password reset");
-export const placeOrder = async (_payload: unknown) => pending("Online ordering");
-export const trackOrder = async (_orderNo: string, _contact: string) => pending("Order tracking");
-export const submitReturn = async (_payload: unknown) => pending("Return requests");
-export const submitReview = async (_payload: unknown) => pending("Reviews");
+import { supabase } from '@/integrations/supabase/client';
+import { checkoutOrder,newsletter,requestReturn } from './commerce/orders.functions';
+export type ServiceResult={ok:boolean;message:string};
+export const subscribeNewsletter=async(email:string)=>{try{return await newsletter({data:email})}catch{return {ok:false,message:'Subscription could not be saved. Please try again.'}}};
+export const signIn=async(email:string,password:string)=>{const {error}=await supabase.auth.signInWithPassword({email,password});return {ok:!error,message:error?.message??'Signed in successfully.'};};
+export const signUp=async(email:string,password:string,_name:string)=>{const {error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});return {ok:!error,message:error?.message??'Check your email to confirm your account before signing in.'};};
+export const requestPasswordReset=async(email:string)=>{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/reset-password'});return {ok:!error,message:error?.message??'If this email has an account, a reset link has been sent.'};};
+export const placeOrder=checkoutOrder;
+export const trackOrder=async(_no:string,_contact:string)=>({ok:false,message:'Use your private order access code to track an order securely.'});
+export const submitReturn=async(payload:unknown)=>{try{return await requestReturn({data:payload as {orderItemId:string;reason:string}})}catch(e){return {ok:false,message:e instanceof Error?e.message:'Return could not be saved'}}};
+export const submitReview=async(_payload:unknown)=>({ok:false,message:'Reviews are not available yet.'});

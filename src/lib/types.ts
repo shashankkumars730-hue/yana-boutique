@@ -72,6 +72,7 @@ export type CartLine = {
 };
 
 export type OrderStatus =
+  | "confirmed"
   | "payment_pending"
   | "processing"
   | "shipped"

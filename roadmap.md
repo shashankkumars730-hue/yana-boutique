@@ -1,0 +1,17 @@
+# Part 2
+- [ ] Persistent catalogue, categories, variations and inventory
+- [ ] Secure customer authentication and administrator roles
+- [ ] Atomic checkout, manual payment verification and reservation release
+- [ ] Customer orders, guest access, returns and saved addresses
+- [ ] Unified administration: products, categories, orders, payments, customers, reports
+- [ ] Persistent store settings, homepage, policies and newsletter
+- [ ] Official footer contact sections
+- [ ] Notification records and deployment documentation
+- [ ] End-to-end verification and security tests
+- [ ] Coupons with eligibility, limits and atomic usage
+- [ ] Shipping PIN codes, delivery estimates and courier records
+- [ ] Verified-purchase reviews and moderation
+- [ ] Configurable taxes and downloadable invoices
+- [ ] Cancellation requests and safe restoration
+- [ ] Administrative audit history
+- [ ] Backup/recovery procedures, SEO and measured load tests

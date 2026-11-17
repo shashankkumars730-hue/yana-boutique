@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { categoryTreeQuery, productsQuery } from "@/lib/catalog/queries";
-import { media } from "@/lib/catalog/seed";
+import { media } from "@/lib/commerce/media";
 import { ProductGrid } from "@/components/shop/ProductCard";
 import { SectionHeading } from "@/components/shop/Section";
 import { Newsletter } from "@/components/shop/Newsletter";
@@ -65,11 +65,11 @@ function Home() {
       <section className="container-luxe py-20">
         <SectionHeading eyebrow="Explore" title="Shop by Category" />
         <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-          {[clothing, jewellery].filter(Boolean).map((c) => (
-            <Link key={c!.id} to="/category/$" params={{ _splat: c!.slug }} className="group relative block overflow-hidden">
-              <img src={c!.image} alt={c!.name} loading="lazy" width={800} height={1008} className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] md:aspect-[5/6]" />
+          {[clothing, jewellery].filter((c): c is NonNullable<typeof c> => !!c).map((c) => (
+            <Link key={c.id} to="/category/$" params={{ _splat: c.slug }} className="group relative block overflow-hidden">
+              <img src={c.image} alt={c.name} loading="lazy" width={800} height={1008} className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] md:aspect-[5/6]" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/80 to-transparent p-8 text-ivory">
-                <h3 className="text-4xl">{c!.name}</h3>
+                <h3 className="text-4xl">{c.name}</h3>
                 <p className="mt-2 text-[11px] tracking-[0.25em] uppercase text-gold-soft">Discover the collection →</p>
               </div>
             </Link>
@@ -78,14 +78,14 @@ function Home() {
       </section>
 
       {/* Subcategory rails */}
-      {[clothing, jewellery].filter(Boolean).map((top) => (
-        <section key={top!.id} className="container-luxe pb-16">
-          <SectionHeading eyebrow={top!.name} title={`The ${top!.name} Collection`} />
+      {[clothing, jewellery].filter((c): c is NonNullable<typeof c> => !!c).map((top) => (
+        <section key={top.id} className="container-luxe pb-16">
+          <SectionHeading eyebrow={top.name} title={`The ${top.name} Collection`} />
           <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0 lg:grid-cols-8">
-            {top!.children.map((c) => (
+            {top.children.map((c) => (
               <Link key={c.id} to="/category/$" params={{ _splat: c.path.join("/") }} className="group w-28 shrink-0 snap-start text-center md:w-auto">
                 <div className="mx-auto aspect-square w-full overflow-hidden rounded-full border border-gold/40 bg-muted p-1">
-                  <img src={c.image ?? top!.image} alt="" loading="lazy" className="h-full w-full rounded-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <img src={c.image ?? top.image} alt="" loading="lazy" className="h-full w-full rounded-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <p className="mt-3 text-sm">{c.name}</p>
               </Link>

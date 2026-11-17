@@ -6,7 +6,12 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { categoryTreeQuery } from "@/lib/catalog/queries";
 import type { CategoryNode } from "@/lib/types";
 import { useStore } from "@/lib/store/cart";
-import { storeSettings } from "@/lib/store/settings";
+import { useSettings,useCustomer } from "@/lib/commerce/context";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { LogOut } from "lucide-react";
 import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
 
@@ -52,6 +57,7 @@ function MobileTree({ nodes, onNavigate, depth = 0 }: { nodes: CategoryNode[]; o
 }
 
 export function Header() {
+  const storeSettings=useSettings();const {user}=useCustomer();const qc=useQueryClient();const navigate=useNavigate();
   const { data: tree } = useSuspenseQuery(categoryTreeQuery());
   const { count, wishlist } = useStore();
   const [search, setSearch] = useState(false);
@@ -86,6 +92,7 @@ export function Header() {
             <Link to="/shop" className={navCls}>Shop All</Link>
           </nav>
           <div className="flex items-center">
+            {user&&<Button variant="ghost" size="icon" aria-label="Sign out" onClick={async()=>{await qc.cancelQueries();qc.clear();await supabase.auth.signOut();await navigate({to:'/auth',replace:true});}}><LogOut className="h-4 w-4"/></Button>}
             <button className={`${icon} hidden lg:grid`} onClick={() => setSearch(true)} aria-label="Search"><Search className="h-5 w-5" /></button>
             <Link to="/account" className={`${icon} hidden sm:grid`} aria-label="My account"><User className="h-5 w-5" /></Link>
             <Link to="/wishlist" className={icon} aria-label={`Wishlist (${wishlist.length})`}>

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { AuthCard, Field } from "@/components/shop/AccountShell";
@@ -13,6 +13,7 @@ export const Route = createFileRoute("/login")({
 const schema = z.object({ email: z.string().trim().email("Enter a valid email"), password: z.string().min(6, "At least 6 characters") });
 
 function Login() {
+  const navigate=useNavigate();
   const [f, setF] = useState({ email: "", password: "" });
   const [err, setErr] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<string | null>(null);
@@ -21,7 +22,7 @@ function Login() {
       <form noValidate className="space-y-4" onSubmit={async (e) => {
         e.preventDefault(); const r = schema.safeParse(f);
         if (!r.success) return setErr(Object.fromEntries(r.error.issues.map((i) => [i.path[0], i.message])));
-        setErr({}); setMsg((await signIn(r.data.email, r.data.password)).message);
+        setErr({}); const result=await signIn(r.data.email,r.data.password);setMsg(result.message);if(result.ok)await navigate({to:"/account"});
       }}>
         <Field label="Email" type="email" autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} error={err["email"]} />
         <Field label="Password" type="password" autoComplete="current-password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} error={err["password"]} />

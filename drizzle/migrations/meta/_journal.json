@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794929909987,
+      "tag": "0000_commerce_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794929993618,
+      "tag": "0001_atomic_checkout_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794930023063,
+      "tag": "0002_commerce_reports_and_audits",
+      "breakpoints": true
+    }
+  ]
 }
