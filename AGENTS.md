@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- All catalogue reads go through `src/lib/catalog/repository.ts` (async); only it imports the temporary `seed.ts`. Why: Part 2 swaps the data source for the backend without touching pages.
+- Actions needing the backend (auth, orders, newsletter, returns, reviews, tracking) live in `src/lib/services.ts` and return honest "not yet available" results. Why: no fake auth, orders or payment confirmation.
+- Cart/wishlist browser storage is a cache only; payable totals are always recalculated server-side. Why: never trust browser totals.
+- Categories are a tree rendered via the `/category/$` splat route. Why: unlimited nesting without code changes.
+- Store-wide settings (logo, shipping rates, UPI QR, contact) live in `src/lib/store/settings.ts` until the admin panel owns them.

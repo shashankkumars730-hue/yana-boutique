@@ -1,0 +1,12 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { pages } from "@/lib/content/pages";
+import { ContentPageView } from "@/components/shop/ContentPageView";
+
+const page = pages["terms"];
+export const Route = createFileRoute("/terms")({
+  head: () => ({ meta: [
+    { title: `${page.title} — YANA BOUTIQUE` }, { name: "description", content: page.intro },
+    { property: "og:title", content: `${page.title} — YANA BOUTIQUE` }, { property: "og:description", content: page.intro },
+  ] }),
+  component: () => <ContentPageView page={page} />,
+});
