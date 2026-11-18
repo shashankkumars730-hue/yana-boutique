@@ -22,6 +22,20 @@
       "when": 1794930023063,
       "tag": "0002_commerce_reports_and_audits",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794975336667,
+      "tag": "0003_commerce_controls",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794975377615,
+      "tag": "0004_safe_admin_operations",
+      "breakpoints": true
     }
   ]
 }

@@ -42,7 +42,7 @@ function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-secondary">
-        <img src={media.hero} alt="Model in a rose-gold Banarasi silk saree" width={1600} height={1008} fetchPriority="high"
+        <img src={media['hero']} alt="Model in a rose-gold Banarasi silk saree" width={1600} height={1008} fetchPriority="high"
           className="h-[78vh] min-h-[520px] w-full object-cover object-[70%_center] md:h-[86vh]" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/50 to-transparent md:via-background/30" />
         <div className="container-luxe absolute inset-0 flex items-center">
@@ -99,7 +99,7 @@ function Home() {
       {/* Promo */}
       <section className="my-16 bg-espresso text-ivory">
         <div className="container-luxe grid items-center gap-10 py-16 md:grid-cols-2">
-          <img src={media.lehenga} alt="Bridal lehenga with kundan jewellery" loading="lazy" width={800} height={1008} className="aspect-[4/5] w-full object-cover md:max-h-[560px]" />
+          <img src={media['lehenga']} alt="Bridal lehenga with kundan jewellery" loading="lazy" width={800} height={1008} className="aspect-[4/5] w-full object-cover md:max-h-[560px]" />
           <div>
             <p className="eyebrow text-gold">The Bridal Story</p>
             <h2 className="mt-3 text-4xl md:text-5xl">For the bride who<br />wants it all</h2>
@@ -119,9 +119,9 @@ function Home() {
         <SectionHeading eyebrow="Curated" title="Featured Collections" />
         <div className="grid gap-4 md:grid-cols-3">
           {[
-            { img: media.kurti, title: "Everyday Kurtis", path: "clothing/kurtis" },
-            { img: media.earrings, title: "Temple Jhumkas", path: "jewellery/earrings/jhumkas" },
-            { img: media.coord, title: "Easy Co-ords", path: "clothing/co-ord-sets" },
+            { img: media['kurti'], title: "Everyday Kurtis", path: "clothing/kurtis" },
+            { img: media['earrings'], title: "Temple Jhumkas", path: "jewellery/earrings/jhumkas" },
+            { img: media['coord'], title: "Easy Co-ords", path: "clothing/co-ord-sets" },
           ].map((f) => (
             <Link key={f.path} to="/category/$" params={{ _splat: f.path }} className="group relative block overflow-hidden">
               <img src={f.img} alt={f.title} loading="lazy" width={800} height={1008} className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />

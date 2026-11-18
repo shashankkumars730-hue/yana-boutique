@@ -14,6 +14,77 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_activity_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string | null
+          id: string
+          prior_values: Json | null
+          record_id: string | null
+          record_type: string
+          updated_values: Json | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string | null
+          id?: string
+          prior_values?: Json | null
+          record_id?: string | null
+          record_type: string
+          updated_values?: Json | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string | null
+          id?: string
+          prior_values?: Json | null
+          record_id?: string | null
+          record_type?: string
+          updated_values?: Json | null
+        }
+        Relationships: []
+      }
+      cancellation_requests: {
+        Row: {
+          created_at: string | null
+          id: string
+          notes: string | null
+          order_id: string
+          reason: string
+          status: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          notes?: string | null
+          order_id: string
+          reason: string
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          notes?: string | null
+          order_id?: string
+          reason?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cancellation_requests_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       categories: {
         Row: {
           created_at: string | null
@@ -60,6 +131,90 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      coupon_usage: {
+        Row: {
+          coupon_id: string
+          created_at: string | null
+          customer_key: string
+          id: string
+          order_id: string
+        }
+        Insert: {
+          coupon_id: string
+          created_at?: string | null
+          customer_key: string
+          id?: string
+          order_id: string
+        }
+        Update: {
+          coupon_id?: string
+          created_at?: string | null
+          customer_key?: string
+          id?: string
+          order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coupon_usage_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_usage_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coupons: {
+        Row: {
+          active: boolean
+          amount: number
+          category_ids: string[] | null
+          code: string
+          created_at: string | null
+          expires_at: string | null
+          id: string
+          kind: string
+          minimum: number
+          per_customer_limit: number | null
+          product_ids: string[] | null
+          usage_limit: number | null
+        }
+        Insert: {
+          active?: boolean
+          amount: number
+          category_ids?: string[] | null
+          code: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          kind: string
+          minimum?: number
+          per_customer_limit?: number | null
+          product_ids?: string[] | null
+          usage_limit?: number | null
+        }
+        Update: {
+          active?: boolean
+          amount?: number
+          category_ids?: string[] | null
+          code?: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          kind?: string
+          minimum?: number
+          per_customer_limit?: number | null
+          product_ids?: string[] | null
+          usage_limit?: number | null
+        }
+        Relationships: []
       }
       customer_addresses: {
         Row: {
@@ -371,6 +526,7 @@ export type Database = {
           id: string
           idempotency_key: string
           internal_notes: string | null
+          invoice_details: Json
           order_no: string
           payment_status: string
           reservation_expires_at: string
@@ -378,6 +534,7 @@ export type Database = {
           shipping: number
           status: string
           subtotal: number
+          tax: number
           total: number
           updated_at: string | null
           user_id: string | null
@@ -390,6 +547,7 @@ export type Database = {
           id?: string
           idempotency_key: string
           internal_notes?: string | null
+          invoice_details?: Json
           order_no?: string
           payment_status?: string
           reservation_expires_at?: string
@@ -397,6 +555,7 @@ export type Database = {
           shipping?: number
           status?: string
           subtotal: number
+          tax?: number
           total: number
           updated_at?: string | null
           user_id?: string | null
@@ -409,6 +568,7 @@ export type Database = {
           id?: string
           idempotency_key?: string
           internal_notes?: string | null
+          invoice_details?: Json
           order_no?: string
           payment_status?: string
           reservation_expires_at?: string
@@ -416,6 +576,7 @@ export type Database = {
           shipping?: number
           status?: string
           subtotal?: number
+          tax?: number
           total?: number
           updated_at?: string | null
           user_id?: string | null
@@ -759,6 +920,128 @@ export type Database = {
           },
         ]
       }
+      reviews: {
+        Row: {
+          body: string
+          created_at: string | null
+          id: string
+          order_item_id: string
+          product_id: string
+          rating: number
+          status: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string | null
+          id?: string
+          order_item_id: string
+          product_id: string
+          rating: number
+          status?: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string | null
+          id?: string
+          order_item_id?: string
+          product_id?: string
+          rating?: number
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_order_item_id_fkey"
+            columns: ["order_item_id"]
+            isOneToOne: true
+            referencedRelation: "order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shipments: {
+        Row: {
+          courier: string | null
+          created_at: string | null
+          estimate_date: string | null
+          id: string
+          order_id: string
+          status: string | null
+          tracking_number: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          courier?: string | null
+          created_at?: string | null
+          estimate_date?: string | null
+          id?: string
+          order_id: string
+          status?: string | null
+          tracking_number?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          courier?: string | null
+          created_at?: string | null
+          estimate_date?: string | null
+          id?: string
+          order_id?: string
+          status?: string | null
+          tracking_number?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shipments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shipping_zones: {
+        Row: {
+          created_at: string | null
+          estimate_max: number | null
+          estimate_min: number | null
+          fee: number
+          free_above: number | null
+          id: string
+          pincode: string
+          serviceable: boolean | null
+        }
+        Insert: {
+          created_at?: string | null
+          estimate_max?: number | null
+          estimate_min?: number | null
+          fee?: number
+          free_above?: number | null
+          id?: string
+          pincode: string
+          serviceable?: boolean | null
+        }
+        Update: {
+          created_at?: string | null
+          estimate_max?: number | null
+          estimate_min?: number | null
+          fee?: number
+          free_above?: number | null
+          id?: string
+          pincode?: string
+          serviceable?: boolean | null
+        }
+        Relationships: []
+      }
       store_settings: {
         Row: {
           id: string
@@ -829,6 +1112,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_cancellation: {
+        Args: { decision: string; notes_input?: string; request_id: string }
+        Returns: undefined
+      }
       admin_customers: {
         Args: { page_input?: number; search_input?: string }
         Returns: Json
@@ -845,9 +1132,28 @@ export type Database = {
         Args: { date_from?: string; date_to?: string }
         Returns: Json
       }
+      admin_return_action: {
+        Args: {
+          notes_input?: string
+          return_id_input: string
+          status_input: string
+        }
+        Returns: undefined
+      }
       checkout_order: {
         Args: {
           cart: Json
+          customer_data: Json
+          customer_user?: string
+          request_key: string
+          token_hash: string
+        }
+        Returns: Json
+      }
+      finalize_checkout: {
+        Args: {
+          cart: Json
+          coupon_code?: string
           customer_data: Json
           customer_user?: string
           request_key: string
@@ -862,7 +1168,27 @@ export type Database = {
         }
         Returns: boolean
       }
+      record_refund_atomic: {
+        Args: {
+          amount_input: number
+          payment_id_input: string
+          reference_input: string
+          return_id_input: string
+          status_input: string
+        }
+        Returns: undefined
+      }
       release_expired_reservations: { Args: never; Returns: undefined }
+      request_cancellation: {
+        Args: {
+          customer_user?: string
+          order_number: string
+          reason_input: string
+          token_hash: string
+        }
+        Returns: undefined
+      }
+      save_product_atomic: { Args: { payload: Json }; Returns: undefined }
       submit_manual_payment: {
         Args: {
           customer_user?: string
@@ -871,6 +1197,14 @@ export type Database = {
           token_hash: string
         }
         Returns: undefined
+      }
+      validate_coupon: {
+        Args: {
+          cart_input: Json
+          code_input: string
+          customer_key_input?: string
+        }
+        Returns: Json
       }
     }
     Enums: {
