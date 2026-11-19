@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Heart, Minus, Plus, Star, Truck } from "lucide-react";
 import { toast } from "sonner";
@@ -8,6 +8,8 @@ import { checkPincode, getRelated } from "@/lib/catalog/repository";
 import { useStore } from "@/lib/store/cart";
 import { storeSettings } from "@/lib/store/settings";
 import { formatPrice } from "@/lib/pricing";
+import { publicReviews } from '@/lib/commerce/reviews.functions';
+import { ShopImage } from '@/lib/commerce/context';
 import { submitReview } from "@/lib/services";
 import { Price } from "@/components/shop/Price";
 import { Breadcrumbs } from "@/components/shop/Breadcrumbs";
@@ -67,12 +69,12 @@ function ProductPage() {
             <div className="flex gap-2 md:flex-col">
               {p.images.map((im, i) => (
                 <button key={i} onClick={() => setImg(i)} aria-label={`View image ${i + 1}`} className={cn("w-16 border-2 md:w-20", i === img ? "border-gold" : "border-transparent")}>
-                  <img src={im.url} alt="" className="aspect-[4/5] w-full object-cover" loading="lazy" />
+                  <ShopImage src={im.url} alt="" className="aspect-[4/5] w-full object-cover" loading="lazy" />
                 </button>
               ))}
             </div>
           )}
-          <div className="flex-1 overflow-hidden bg-muted"><img src={(p.images[img] ?? p.images[0]).url} alt={p.images[0].alt} width={800} height={1000} className="aspect-[4/5] w-full object-cover" /></div>
+          <div className="flex-1 overflow-hidden bg-muted"><ShopImage src={(p.images[img] ?? p.images[0]).url} alt={p.images[0].alt} width={800} height={1000} className="aspect-[4/5] w-full object-cover" /></div>
         </div>
 
         <div className="lg:sticky lg:top-28 lg:self-start">
@@ -132,6 +134,7 @@ function ProductPage() {
 }
 
 function Reviews({ productId, rating }: { productId: string; rating?: { average: number; count: number } | undefined }) {
+  const {data:approved=[]}=useQuery({queryKey:['reviews',productId],queryFn:()=>publicReviews({data:productId})});
   const [stars, setStars] = useState(0);
   const [text, setText] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
@@ -140,12 +143,13 @@ function Reviews({ productId, rating }: { productId: string; rating?: { average:
       <div>
         <h2 className="text-3xl">Reviews</h2>
         <p className="mt-2 text-sm text-muted-foreground">{rating && rating.count ? `${rating.average.toFixed(1)} out of 5 · ${rating.count} reviews` : "No reviews yet. Verified buyers can share their experience."}</p>
+      {approved.map(r=><div key={r.id} className="mt-4 border-t pt-4 text-sm"><p>{r.rating} / 5 · Verified purchase</p><p className="mt-2">{r.body}</p></div>)}
       </div>
       <form className="space-y-3" onSubmit={async (e) => {
         e.preventDefault();
         if (!stars) return setMsg("Please choose a rating.");
         if (text.trim().length < 10) return setMsg("Please write at least 10 characters.");
-        setMsg((await submitReview({ productId, stars, text })).message);
+        setMsg((await submitReview({ productId, rating:stars, text })).message);
       }}>
         <p className="eyebrow text-foreground">Write a review</p>
         <div className="flex gap-1" role="radiogroup" aria-label="Rating">

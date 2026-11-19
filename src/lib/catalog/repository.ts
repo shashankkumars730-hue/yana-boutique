@@ -18,8 +18,4 @@ export async function validateCoupon(code: string): Promise<{ ok: true; discount
   return { ok: false, message: "This coupon code is invalid or has expired." };
 }
 
-/** PIN-code serviceability is checked against the courier list in Part 2. */
-export async function checkPincode(pin: string) {
-  if (!/^[1-9]\d{5}$/.test(pin)) return { ok: false as const, message: "Please enter a valid 6-digit PIN code." };
-  return { ok: true as const, message: "Delivery estimates for this PIN code will be shown once our courier partners are connected." };
-}
+export async function checkPincode(pin:string){if(!/^[1-9]\d{5}$/.test(pin))return {ok:false,message:'Please enter a valid 6-digit PIN code.'};const {shippingEstimate}=await import('../commerce/catalog.functions');return shippingEstimate({data:pin});}

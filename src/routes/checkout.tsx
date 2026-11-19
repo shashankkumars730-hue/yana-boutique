@@ -6,6 +6,7 @@ import { useStore } from "@/lib/store/cart";
 import { estimateTotals, formatPrice } from "@/lib/pricing";
 import { storeSettings } from "@/lib/store/settings";
 import { useServerFn } from "@tanstack/react-start";
+import {ShopImage} from '@/lib/commerce/context';
 import { placeOrder } from "@/lib/services";
 import { PageHeader } from "@/components/shop/Section";
 import { CouponBox } from "@/components/shop/CouponBox";
@@ -94,7 +95,7 @@ function Checkout() {
                 <li>Enter your UPI transaction / reference ID so we can verify your payment.</li>
               </ol>
               <div className="mt-4 grid h-40 w-40 place-items-center border border-dashed text-center text-xs text-muted-foreground">
-                {storeSettings.upi.qrImageUrl ? <img src={storeSettings.upi.qrImageUrl} alt="Store UPI QR code" /> : <span className="flex flex-col items-center gap-2 p-3"><QrCode className="h-8 w-8" />QR code shown after order is placed</span>}
+                {storeSettings.upi.qrImageUrl ? <ShopImage src={storeSettings.upi.qrImageUrl} alt="Store UPI QR code" /> : <span className="flex flex-col items-center gap-2 p-3"><QrCode className="h-8 w-8" />Ordering opens when the store configures its UPI QR</span>}
               </div>
               <p className="mt-3 text-xs text-muted-foreground">Your order stays “payment verification pending” until our team confirms the payment.</p>
             </div>
@@ -105,7 +106,7 @@ function Checkout() {
           <ul className="space-y-3">
             {lines.map((l, i) => (
               <li key={i} className="flex gap-3 text-sm">
-                <img src={l.image} alt="" className="h-16 w-13 object-cover" />
+                <ShopImage src={l.image} alt="" className="h-16 w-13 object-cover" />
                 <div className="flex-1"><p>{l.name}</p><p className="text-xs text-muted-foreground">{[l.colour, l.size, `Qty ${l.quantity}`].filter(Boolean).join(" · ")}</p></div>
                 <p>{formatPrice(l.unitPrice * l.quantity)}</p>
               </li>

@@ -8,4 +8,4 @@ export const requestPasswordReset=async(email:string)=>{const {error}=await supa
 export const placeOrder=checkoutOrder;
 export const trackOrder=async(_no:string,_contact:string)=>({ok:false,message:'Use your private order access code to track an order securely.'});
 export const submitReturn=async(payload:unknown)=>{try{return await requestReturn({data:payload as {orderItemId:string;reason:string}})}catch(e){return {ok:false,message:e instanceof Error?e.message:'Return could not be saved'}}};
-export const submitReview=async(_payload:unknown)=>({ok:false,message:'Reviews are not available yet.'});
+export const submitReview=async(payload:unknown)=>{try{const {writeReview}=await import('./commerce/reviews.functions');return await writeReview({data:payload as {productId:string;rating:number;text:string}})}catch(e){return {ok:false,message:e instanceof Error?e.message:'Review could not be saved'}}};

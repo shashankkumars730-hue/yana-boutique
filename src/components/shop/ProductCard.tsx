@@ -5,6 +5,7 @@ import { useStore } from "@/lib/store/cart";
 import { discountPercent } from "@/lib/pricing";
 import { Price } from "./Price";
 import { cn } from "@/lib/utils";
+import {ShopImage} from '@/lib/commerce/context';
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -15,7 +16,7 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="group relative">
       <Link to="/product/$slug" params={{ slug: product.slug }} className="block">
         <div className="relative aspect-[4/5] overflow-hidden bg-muted">
-          <img src={product.images[0].url} alt={product.images[0].alt} loading="lazy" width={800} height={1000}
+          <ShopImage src={product.images[0].url} alt={product.images[0].alt} loading="lazy" width={800} height={1000}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
           {off > 0 && <span className="absolute left-2 top-2 bg-background/90 px-2 py-1 text-[10px] tracking-[0.15em] uppercase">{off}% off</span>}
           {!product.inStock && <span className="absolute inset-x-0 bottom-0 bg-primary/85 py-1.5 text-center text-[10px] tracking-[0.2em] uppercase text-primary-foreground">Out of stock</span>}
