@@ -26,4 +26,10 @@
 - [ ] Publication, real-domain sitemap validation, Git sync and external Cloudflare deployment/recovery — needs target domain/hosting configuration; no deployment performed
 
 ## Not yet full-spec acceptance
-The foundations above are not a claim that every Part 2 requirement is complete. Generic editor flows, large-category option pagination, attribute-level variation selection, full public filter/facet counts, comprehensive notifications, secure guest return requests and full commerce/security/load acceptance need further implementation and isolated verification before launch. These are recorded limitations, not background work.
+The foundations above are not a claim that every Part 2 requirement is complete. Generic editor flows, attribute-level variation selection, full public filter/facet counts, comprehensive notifications, secure guest return requests and full commerce/security/load acceptance need further implementation and isolated verification before launch. These are recorded limitations, not background work.
+
+## Request-wide review
+- Public audit: 124 page/viewport checks covering all 49 sitemap entries plus customer/auth/order-access pages, desktop and phone, no missing images or page errors.
+- Signed-in admin audit: all 20 sections and existing product/category/settings editors; mobile navigation overflow found and corrected.
+- Category editor options now load every page rather than only the first 25 categories. Empty numeric coupon/shipping limits preserve nullable values.
+- Real paid orders, invoices, returns/refunds and large-load acceptance remain unverified; no real QR or available stock was supplied.

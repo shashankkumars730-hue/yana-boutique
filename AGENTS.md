@@ -37,3 +37,5 @@ use the editor.
 - Store settings are persisted in Lovable Cloud and merged with safe defaults; shop images are private with scoped temporary links. Why: workspace storage policy and partial settings must not break the storefront.
 
 - Checkout, coupon usage, stock locking, product saves and refund caps execute transactionally in database functions. Why: concurrent requests must not oversell or exceed payment amounts.
+
+- Administrator category selectors paginate all categories, including disabled rows. Why: editing must not lose category choices outside the first page.
