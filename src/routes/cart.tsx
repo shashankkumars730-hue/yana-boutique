@@ -9,7 +9,7 @@ import { TotalsRows } from "@/components/shop/OrderSummary";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [
+  head: () => ({ meta: [{name:"twitter:card",content:"summary_large_image"},{property:"og:type",content:"website"},
     { title: "Your Bag — YANA BOUTIQUE" }, { name: "description", content: "Review the items in your bag." },
     { property: "og:title", content: "Your Bag — YANA BOUTIQUE" }, { property: "og:description", content: "Review the items in your bag." }, { name: "robots", content: "noindex" },
   ] }),

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/search")({
     if (deps.q) await context.queryClient.ensureQueryData(productsQuery(q));
     return { q };
   },
-  head: () => ({ meta: [
+  head: () => ({ meta: [{name:"twitter:card",content:"summary_large_image"},{property:"og:type",content:"website"},
     { title: "Search — YANA BOUTIQUE" }, { name: "description", content: "Search YANA BOUTIQUE clothing and jewellery." },
     { property: "og:title", content: "Search — YANA BOUTIQUE" }, { property: "og:description", content: "Find sarees, suits and jewellery." },
     { name: "robots", content: "noindex" },

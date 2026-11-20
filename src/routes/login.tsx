@@ -7,7 +7,7 @@ import { Notice } from "@/components/shop/Notice";
 import { signIn } from "@/lib/services";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Sign in — YANA BOUTIQUE" }, { name: "description", content: "Sign in to your YANA BOUTIQUE account." }, { property: "og:title", content: "Sign in — YANA BOUTIQUE" }, { property: "og:description", content: "Sign in to your account." }] }),
+  head: () => ({ meta: [{name:"twitter:card",content:"summary_large_image"},{property:"og:type",content:"website"},{ title: "Sign in — YANA BOUTIQUE" }, { name: "description", content: "Sign in to your YANA BOUTIQUE account." }, { property: "og:title", content: "Sign in — YANA BOUTIQUE" }, { property: "og:description", content: "Sign in to your account." }] }),
   component: Login,
 });
 const schema = z.object({ email: z.string().trim().email("Enter a valid email"), password: z.string().min(6, "At least 6 characters") });

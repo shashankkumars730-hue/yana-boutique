@@ -15,7 +15,7 @@ import { Notice } from "@/components/shop/Notice";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [
+  head: () => ({ meta: [{name:"twitter:card",content:"summary_large_image"},{property:"og:type",content:"website"},
     { title: "Checkout — YANA BOUTIQUE" }, { name: "description", content: "Complete your YANA BOUTIQUE order." },
     { property: "og:title", content: "Checkout — YANA BOUTIQUE" }, { property: "og:description", content: "Complete your order." }, { name: "robots", content: "noindex" },
   ] }),

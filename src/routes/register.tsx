@@ -7,7 +7,7 @@ import { Notice } from "@/components/shop/Notice";
 import { signUp } from "@/lib/services";
 
 export const Route = createFileRoute("/register")({
-  head: () => ({ meta: [{ title: "Create account — YANA BOUTIQUE" }, { name: "description", content: "Create your YANA BOUTIQUE account." }, { property: "og:title", content: "Create account — YANA BOUTIQUE" }, { property: "og:description", content: "Create your account." }] }),
+  head: () => ({ meta: [{name:"twitter:card",content:"summary_large_image"},{property:"og:type",content:"website"},{ title: "Create account — YANA BOUTIQUE" }, { name: "description", content: "Create your YANA BOUTIQUE account." }, { property: "og:title", content: "Create account — YANA BOUTIQUE" }, { property: "og:description", content: "Create your account." }] }),
   component: Register,
 });
 const schema = z.object({

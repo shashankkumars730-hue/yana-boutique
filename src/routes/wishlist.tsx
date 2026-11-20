@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { ProductGridSkeleton } from "@/components/shop/ProductCard";
 
 export const Route = createFileRoute("/wishlist")({
-  head: () => ({ meta: [
+  head: () => ({ meta: [{name:"twitter:card",content:"summary_large_image"},{property:"og:type",content:"website"},
     { title: "Wishlist — YANA BOUTIQUE" }, { name: "description", content: "Your saved pieces at YANA BOUTIQUE." },
     { property: "og:title", content: "Wishlist — YANA BOUTIQUE" }, { property: "og:description", content: "Your saved pieces." }, { name: "robots", content: "noindex" },
   ] }),

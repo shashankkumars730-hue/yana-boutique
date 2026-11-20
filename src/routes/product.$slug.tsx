@@ -23,18 +23,18 @@ export const Route = createFileRoute("/product/$slug")({
   loader: async ({ params, context }) => {
     const data = await context.queryClient.ensureQueryData(productQuery(params.slug));
     if (!data) throw notFound();
-    return { related: await getRelated(data.product) };
+    return { product:data.product,related: await getRelated(data.product) };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Product unavailable — YANA BOUTIQUE" }, { name: "robots", content: "noindex" }] };
-    const name = params.slug.split("-").map((w) => w[0]?.toUpperCase() + w.slice(1)).join(" ");
+    const p=loaderData.product;const name=p.name;const desc=p.description.slice(0,160);const url=`/product/${params.slug}`;const image=p.images[0]?.url;
     return { meta: [
       { title: `${name} — YANA BOUTIQUE` },
-      { name: "description", content: `Shop ${name} at YANA BOUTIQUE.` },
+      { name: "description", content: desc },
       { property: "og:title", content: `${name} — YANA BOUTIQUE` },
-      { property: "og:description", content: `Shop ${name} at YANA BOUTIQUE.` },
-      { property: "og:type", content: "product" },
-    ] };
+      { property: "og:description", content: desc },
+      { property: "og:type", content: "product" },{name:"twitter:card",content:"summary_large_image"},{property:"og:url",content:url},...(image?.startsWith("https://")?[{property:"og:image",content:image},{name:"twitter:image",content:image}]:[]),
+    ],links:[{rel:"canonical",href:url}],scripts:[{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"Product",name,description:p.description,sku:p.id,...(image?.startsWith("https://")?{image}:{}),offers:{"@type":"Offer",priceCurrency:"INR",price:p.price,availability:p.inStock?"https://schema.org/InStock":"https://schema.org/OutOfStock",url}})}] };
   },
   component: ProductPage,
 });
@@ -43,7 +43,8 @@ function ProductPage() {
   const { slug } = Route.useParams();
   const { related } = Route.useLoaderData();
   const { data } = useSuspenseQuery(productQuery(slug));
-  const { product: p, trail } = data!;
+  if(!data)return null;
+  const { product: p, trail } = data;
   const { add, toggleWish, isWished } = useStore();
   const navigate = useNavigate();
   const [img, setImg] = useState(0);

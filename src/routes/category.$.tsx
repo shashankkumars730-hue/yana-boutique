@@ -24,8 +24,8 @@ export const Route = createFileRoute("/category/$")({
     const desc = n.description ?? `Shop ${n.name} at YANA BOUTIQUE.`;
     return { meta: [
       { title: `${n.name} — YANA BOUTIQUE` }, { name: "description", content: desc },
-      { property: "og:title", content: `${n.name} — YANA BOUTIQUE` }, { property: "og:description", content: desc },
-    ] };
+      { property: "og:title", content: `${n.name} — YANA BOUTIQUE` }, { property: "og:description", content: desc },{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"},{property:"og:url",content:`/category/${n.path.join("/")}`},
+    ],links:[{rel:"canonical",href:`/category/${n.path.join("/")}`}] };
   },
   component: CategoryPage,
 });

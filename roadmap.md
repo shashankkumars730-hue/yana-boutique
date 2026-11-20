@@ -1,17 +1,29 @@
-# Part 2
-- [ ] Persistent catalogue, categories, variations and inventory
-- [ ] Secure customer authentication and administrator roles
-- [ ] Atomic checkout, manual payment verification and reservation release
-- [ ] Customer orders, guest access, returns and saved addresses
-- [ ] Unified administration: products, categories, orders, payments, customers, reports
-- [ ] Persistent store settings, homepage, policies and newsletter
-- [ ] Official footer contact sections
-- [ ] Notification records and deployment documentation
-- [ ] End-to-end verification and security tests
-- [ ] Coupons with eligibility, limits and atomic usage
-- [ ] Shipping PIN codes, delivery estimates and courier records
-- [ ] Verified-purchase reviews and moderation
-- [ ] Configurable taxes and downloadable invoices
-- [ ] Cancellation requests and safe restoration
-- [ ] Administrative audit history
-- [ ] Backup/recovery procedures, SEO and measured load tests
+# Part 2 delivery status
+
+## Implemented foundations
+- [x] Persistent catalogue, category hierarchy, variations and inventory; original storefront preserved
+- [x] Email authentication and separate administrator roles; no additional profiles
+- [x] Atomic checkout repricing, coupon usage, reservations, manual payment verification and stock restoration functions
+- [x] Private order-token access, customer order pages, saved addresses and account wishlists
+- [x] Administration for products, categories, orders, payments, returns, customers and verified-sales reports
+- [x] Persistent settings, editable policy/homepage content and newsletter subscription records
+- [x] Exact official footer contact sections
+- [x] Coupons, shipping PIN rules and shipment records; no claimed live courier integration
+- [x] Verified delivered-purchase reviews with approval/rejection
+- [x] Configurable additive tax and downloadable text invoices; no invented GSTIN
+- [x] Cancellation requests, separate refunds and administrator audit records
+- [x] Product structured data, category metadata, paginated existing sitemap and content-route metadata
+- [x] Backup/deployment recovery documentation and public baseline script
+- [x] Eleven unit/regression tests; signed-in product save, address create/remove and sign-out protection verified
+
+## Before launch: external inputs and environments
+- [ ] Official UPI QR, confirmed product stock/prices and shipping policies — awaiting owner inputs; ordering remains closed
+- [ ] Permanent administrator assignment — awaiting the owner's registered account email
+- [ ] Real checkout/payment/refund end-to-end acceptance and concurrency tests — needs an isolated disposable commerce backend and payment acceptance inputs; current production catalogue is zero-stock
+- [ ] Email/SMS delivery and reservation scheduler configuration — needs delivery provider configuration and scheduling setup; records alone are not delivery
+- [ ] GST-compliant invoice review if applicable — needs confirmed registration/tax requirements; current download is text
+- [ ] Sustained load with 10,000 products/100,000 orders, query plans and stock-race evidence — needs isolated representative dataset; public baseline is not high-traffic readiness
+- [ ] Publication, real-domain sitemap validation, Git sync and external Cloudflare deployment/recovery — needs target domain/hosting configuration; no deployment performed
+
+## Not yet full-spec acceptance
+The foundations above are not a claim that every Part 2 requirement is complete. Generic editor flows, large-category option pagination, attribute-level variation selection, full public filter/facet counts, comprehensive notifications, secure guest return requests and full commerce/security/load acceptance need further implementation and isolated verification before launch. These are recorded limitations, not background work.

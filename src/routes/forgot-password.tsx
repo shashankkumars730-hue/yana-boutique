@@ -7,7 +7,7 @@ import { Notice } from "@/components/shop/Notice";
 import { requestPasswordReset } from "@/lib/services";
 
 export const Route = createFileRoute("/forgot-password")({
-  head: () => ({ meta: [{ title: "Reset password — YANA BOUTIQUE" }, { name: "description", content: "Reset your YANA BOUTIQUE password." }, { property: "og:title", content: "Reset password — YANA BOUTIQUE" }, { property: "og:description", content: "Reset your password." }] }),
+  head: () => ({ meta: [{name:"twitter:card",content:"summary_large_image"},{property:"og:type",content:"website"},{ title: "Reset password — YANA BOUTIQUE" }, { name: "description", content: "Reset your YANA BOUTIQUE password." }, { property: "og:title", content: "Reset password — YANA BOUTIQUE" }, { property: "og:description", content: "Reset your password." }] }),
   component: Forgot,
 });
 

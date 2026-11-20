@@ -18,7 +18,7 @@ export const Route = createFileRoute("/shop")({
     return { q };
   },
   head: () => ({
-    meta: [
+    meta: [{name:"twitter:card",content:"summary_large_image"},{property:"og:type",content:"website"},
       { title: "Shop All — YANA BOUTIQUE" },
       { name: "description", content: "Browse every saree, suit, lehenga and jewellery piece at YANA BOUTIQUE." },
       { property: "og:title", content: "Shop All — YANA BOUTIQUE" },

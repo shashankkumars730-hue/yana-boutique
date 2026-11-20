@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { Logo } from "@/components/layout/Logo";
 
 export const Route = createFileRoute("/account")({
-  head: () => ({ meta: [{ title: "My Account — YANA BOUTIQUE" }, { name: "description", content: "Manage your YANA BOUTIQUE account." }, { property: "og:title", content: "My Account — YANA BOUTIQUE" }, { property: "og:description", content: "Manage your account." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{name:"twitter:card",content:"summary_large_image"},{property:"og:type",content:"website"},{ title: "My Account — YANA BOUTIQUE" }, { name: "description", content: "Manage your YANA BOUTIQUE account." }, { property: "og:title", content: "My Account — YANA BOUTIQUE" }, { property: "og:description", content: "Manage your account." }, { name: "robots", content: "noindex" }] }),
   component: AccountLayout,
 });
 

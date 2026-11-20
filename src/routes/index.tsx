@@ -18,6 +18,7 @@ const featQ: ProductQuery = { tag: "featured", pageSize: 4, sort: "popularity" }
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links:[{rel:"canonical",href:"/"}],
     meta: [
       { title: "YANA BOUTIQUE — Sarees, Suits, Lehengas & Jewellery" },
       { name: "description", content: "Discover handpicked sarees, suits, lehengas, kurtis and statement jewellery at YANA BOUTIQUE." },

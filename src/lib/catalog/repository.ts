@@ -11,7 +11,7 @@ export async function listProducts(q:ProductQuery={}):Promise<ProductPage>{const
 export async function getProduct(slug:string){const p=await readProduct({data:slug});if(!p)return null;const product=mapProduct(p);const all=flatten(await getCategoryTree());const cat=all.find(c=>c.id===p.category_id);const trail=cat?cat.path.map((_,i)=>all.find(c=>c.path.join('/')===cat.path.slice(0,i+1).join('/'))).filter((x):x is CategoryNode=>!!x):[];return {product,trail};}
 export async function getRelated(p:Product,limit=4){return (await listProducts({categoryIds:[p.categoryId],pageSize:limit+1})).items.filter(x=>x.id!==p.id).slice(0,limit);}
 export async function searchSuggestions(term:string){return term.trim().length<2?[]:(await listProducts({q:term,pageSize:5})).items;}
-export const allProductSlugs=async()=>(await listProducts({pageSize:100})).items.map(p=>p.slug);
+export const allProductSlugs=async()=>{const slugs:string[]=[];for(let page=1;;page++){const r=await listProducts({page,pageSize:100});slugs.push(...r.items.map(p=>p.slug));if(page*100>=r.total)return slugs;}};
 /** Coupons are validated on the server in Part 2; none are active yet. */
 export async function validateCoupon(code: string): Promise<{ ok: true; discount: number } | { ok: false; message: string }> {
   if (!code.trim()) return { ok: false, message: "Please enter a coupon code." };

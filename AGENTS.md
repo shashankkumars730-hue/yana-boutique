@@ -30,8 +30,10 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Architecture
-- All catalogue reads go through `src/lib/catalog/repository.ts` (async); only it imports the temporary `seed.ts`. Why: Part 2 swaps the data source for the backend without touching pages.
-- Actions needing the backend (auth, orders, newsletter, returns, reviews, tracking) live in `src/lib/services.ts` and return honest "not yet available" results. Why: no fake auth, orders or payment confirmation.
+- All catalogue reads go through the async repository and commerce server functions; sample media is isolated from catalogue data. Why: pages never depend on a seed data source.
+- Commerce handlers use validated server functions and authenticated RLS clients; privileged guest operations verify private token hashes. Why: browser input never grants order access or administrator privileges.
 - Cart/wishlist browser storage is a cache only; payable totals are always recalculated server-side. Why: never trust browser totals.
 - Categories are a tree rendered via the `/category/$` splat route. Why: unlimited nesting without code changes.
-- Store-wide settings (logo, shipping rates, UPI QR, contact) live in `src/lib/store/settings.ts` until the admin panel owns them.
+- Store settings are persisted in Lovable Cloud and merged with safe defaults; shop images are private with scoped temporary links. Why: workspace storage policy and partial settings must not break the storefront.
+
+- Checkout, coupon usage, stock locking, product saves and refund caps execute transactionally in database functions. Why: concurrent requests must not oversell or exceed payment amounts.
