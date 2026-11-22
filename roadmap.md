@@ -29,6 +29,8 @@
 The foundations above are not a claim that every Part 2 requirement is complete. Generic editor flows, attribute-level variation selection, full public filter/facet counts, comprehensive notifications, secure guest return requests and full commerce/security/load acceptance need further implementation and isolated verification before launch. These are recorded limitations, not background work.
 
 ## Request-wide review
+- [x] Verify current checkout/payment rejection paths on phone and desktop, guests and signed-in customers; missing QR rejected, zero-stock buying disabled, bag preserved, private payment access denied, 11 tests passing. No orders/payments/reservations created.
+- [ ] Successful checkout and bank-payment approval on phone and desktop — blocked by missing official QR, zero real stock, no permanent administrator, and unconfirmed shipping/tax inputs; denial-path checks do not establish paid acceptance.
 - Public audit: 124 page/viewport checks covering all 49 sitemap entries plus customer/auth/order-access pages, desktop and phone, no missing images or page errors.
 - Signed-in admin audit: all 20 sections and existing product/category/settings editors; mobile navigation overflow found and corrected.
 - Category editor options now load every page rather than only the first 25 categories. Empty numeric coupon/shipping limits preserve nullable values.
