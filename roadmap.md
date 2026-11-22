@@ -1,5 +1,9 @@
 # Part 2 delivery status
 
+## Current administrator request
+- [ ] Assign bullstriker766@gmail.com as the sole administrator and verify every administration section denies guests and other accounts.
+- [ ] Confirm normal administrator sign-in readiness without bypassing email confirmation.
+
 ## Implemented foundations
 - [x] Persistent catalogue, category hierarchy, variations and inventory; original storefront preserved
 - [x] Email authentication and separate administrator roles; no additional profiles
