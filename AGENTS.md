@@ -35,6 +35,7 @@ use the editor.
 - Cart/wishlist browser storage is a cache only; payable totals are always recalculated server-side. Why: never trust browser totals.
 - Categories are a tree rendered via the `/category/$` splat route. Why: unlimited nesting without code changes.
 - Store settings are persisted in Lovable Cloud and merged with safe defaults; shop images are private with scoped temporary links. Why: workspace storage policy and partial settings must not break the storefront.
+- Owner-supplied payment QR images use Lovable Assets with their pointer retained in source and their URL in persisted payment settings; checkout reads reactive settings. Why: preserve the exact image and show configuration changes without stale mutable defaults.
 
 - Checkout, coupon usage, stock locking, product saves and refund caps execute transactionally in database functions. Why: concurrent requests must not oversell or exceed payment amounts.
 

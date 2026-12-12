@@ -4,9 +4,8 @@ import { z } from "zod";
 import { QrCode } from "lucide-react";
 import { useStore } from "@/lib/store/cart";
 import { estimateTotals, formatPrice } from "@/lib/pricing";
-import { storeSettings } from "@/lib/store/settings";
 import { useServerFn } from "@tanstack/react-start";
-import {ShopImage} from '@/lib/commerce/context';
+import {ShopImage,useSettings} from '@/lib/commerce/context';
 import { placeOrder } from "@/lib/services";
 import { PageHeader } from "@/components/shop/Section";
 import { CouponBox } from "@/components/shop/CouponBox";
@@ -47,6 +46,7 @@ const fields: { k: keyof Form; label: string; type?: string | undefined; full?: 
 
 function Checkout() {
   const { lines,clear } = useStore();
+  const settings=useSettings();
   const navigate=useNavigate();const orderFn=useServerFn(placeOrder);
   const [busy,setBusy]=useState(false);
   const [request,setRequest]=useState<{key:string;token:string}|null>(null);
@@ -94,8 +94,8 @@ function Checkout() {
                 <li>Scan the store's UPI QR code with any UPI app and pay that exact amount.</li>
                 <li>Enter your UPI transaction / reference ID so we can verify your payment.</li>
               </ol>
-              <div className="mt-4 grid h-40 w-40 place-items-center border border-dashed text-center text-xs text-muted-foreground">
-                {storeSettings.upi.qrImageUrl ? <ShopImage src={storeSettings.upi.qrImageUrl} alt="Store UPI QR code" /> : <span className="flex flex-col items-center gap-2 p-3"><QrCode className="h-8 w-8" />Ordering opens when the store configures its UPI QR</span>}
+              <div className="mt-4 w-full max-w-xs text-center text-xs text-muted-foreground">
+                {settings.upi.qrImageUrl ? <ShopImage src={settings.upi.qrImageUrl} alt="Official YANA BOUTIQUE UPI QR code" className="h-auto w-full object-contain" /> : <span className="flex flex-col items-center gap-2 border border-dashed p-3"><QrCode className="h-8 w-8" />Ordering opens when the store configures its UPI QR</span>}
               </div>
               <p className="mt-3 text-xs text-muted-foreground">Your order stays “payment verification pending” until our team confirms the payment.</p>
             </div>
