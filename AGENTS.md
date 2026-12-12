@@ -39,3 +39,4 @@ use the editor.
 - Checkout, coupon usage, stock locking, product saves and refund caps execute transactionally in database functions. Why: concurrent requests must not oversell or exceed payment amounts.
 
 - Administrator category selectors paginate all categories, including disabled rows. Why: editing must not lose category choices outside the first page.
+- Administration renders only after a successful server-authorized read and scopes its query cache to the signed-in user. Why: loading and account changes must not expose administrator controls or another account's cached data.
